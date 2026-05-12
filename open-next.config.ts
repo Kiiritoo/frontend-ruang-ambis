@@ -1,9 +1,26 @@
-import { defineCloudflareConfig } from "@opennextjs/cloudflare";
+// @ts-nocheck — this file is read by opennextjs-cloudflare, not Next.js
+// Types are resolved at build time via npx opennextjs-cloudflare
 
-export default defineCloudflareConfig({
-	// Uncomment to enable R2 cache,
-	// It should be imported as:
-	// `import r2IncrementalCache from "@opennextjs/cloudflare/overrides/incremental-cache/r2-incremental-cache";`
-	// See https://opennext.js.org/cloudflare/caching for more details
-	// incrementalCache: r2IncrementalCache,
-});
+/** @type {import("opennextjs-cloudflare").OpenNextConfig} */
+const config = {
+  default: {
+    override: {
+      wrapper: "cloudflare-node",
+      converter: "edge",
+      incrementalCache: "dummy",
+      tagCache: "dummy",
+      queue: "dummy",
+    },
+  },
+
+  middleware: {
+    external: true,
+    override: {
+      wrapper: "cloudflare-edge",
+      converter: "edge",
+      proxyExternalRequest: "fetch",
+    },
+  },
+};
+
+export default config;

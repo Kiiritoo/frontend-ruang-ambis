@@ -1,11 +1,16 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-	/* config options here */
+  images: {
+    remotePatterns: [
+      // logo.dev CDN — campus logos
+      { protocol: 'https', hostname: 'img.logo.dev' },
+      // Generic fallback for any other external logo URLs stored in DB
+      { protocol: 'https', hostname: '**' },
+      { protocol: 'http',  hostname: '**' },
+    ],
+    unoptimized: true,
+  },
 };
 
 export default nextConfig;
-
-// added by create cloudflare to enable calling `getCloudflareContext()` in `next dev`
-import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
-initOpenNextCloudflareForDev();
